@@ -43,6 +43,10 @@ on:
       - 'etc/*.toml'
       - '.github/workflows/ci.yml'
 
+  # This trigger enables you to manually invoke this workflow on an arbitrary
+  # branch as needed.
+  workflow_dispatch:
+
   # Rebuild 'main' every week.  This will account for changes to dependencies
   # and to Rust, either of which can trigger new failures.  Rust releases are
   # every 6 weeks, on a Thursday; this event runs every Friday.
