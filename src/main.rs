@@ -13,12 +13,15 @@ use std::{
 
 use anyhow::{anyhow, bail};
 use cascade_hsm_bridge_cfg::daemonbase::process::{GroupId, UserId};
-use cascade_policy::v1::{
-    CskManagementSpec, DsAlgorithmSpec, KeyGenerationParametersSpec, KeyManagerGenerationSpec,
-    KeyManagerRecordsSpec, KeyManagerSpec, KeyValiditySpec, KskManagementSpec, LoaderSpec,
-    NameserverCommsSpec, OutboundSpec, RecordSigningSpec, RolloverSpec, ServerSpec,
-    SignerDenialSpec, SignerSerialPolicySpec, SignerSpec, SimpleNameserverCommsSpec, TimeSpan,
-    ZskManagementSpec,
+use cascade_policy::{
+    VersionedSpec,
+    v1::{
+        CskManagementSpec, DsAlgorithmSpec, KeyGenerationParametersSpec, KeyManagerGenerationSpec,
+        KeyManagerRecordsSpec, KeyManagerSpec, KeyValiditySpec, KskManagementSpec, LoaderSpec,
+        NameserverCommsSpec, OutboundSpec, RecordSigningSpec, RolloverSpec, ServerSpec,
+        SignerDenialSpec, SignerSerialPolicySpec, SignerSpec, SimpleNameserverCommsSpec, TimeSpan,
+        ZskManagementSpec,
+    },
 };
 use quick_xml::DeError;
 use schema::xml::addns::{Adapter, Outbound};
@@ -478,7 +481,7 @@ impl Migrator {
         let mut o_addns_path_by_o_zone_name = BTreeMap::<String, String>::new();
 
         // Cascade policy name -> Cascade policy
-        let mut c_pol_by_c_pol_name = BTreeMap::<String, cascade_policy::v1::Spec>::new();
+        let mut c_pol_by_c_pol_name = BTreeMap::<String, VersionedSpec>::new();
 
         // ODS zone name -> ODS signed zone output path
         let _o_signed_zone_output_paths_by_zone_name = BTreeMap::<String, String>::new();
@@ -1024,7 +1027,7 @@ impl Migrator {
                     // the key. Cascade can't do that so we need to know which
                     // repository it should be in. We get that from the zone
                     // policy.
-                    let c_pol = c_pol_by_c_pol_name.get(c_pol_name).unwrap();
+                    let VersionedSpec::V1(c_pol) = c_pol_by_c_pol_name.get(c_pol_name).unwrap();
                     let hsm_server_id =
                         c_pol.key_manager.generation.hsm_server_id.as_ref().unwrap();
 
@@ -1664,7 +1667,7 @@ fn create_cascade_policy(
     kasp: &crate::schema::xml::kasp::Policy,
     output: Option<&Outbound>,
     hsm_server_id: Option<String>,
-) -> anyhow::Result<(cascade_policy::v1::Spec, bool, bool)> {
+) -> anyhow::Result<(VersionedSpec, bool, bool)> {
     // NOTE: OpenDNSSEC supports multiple keys per key type (KSK, ZSK, CSK)
     // per policy each having their own algorithm settings. Cascade only
     // supports one key specification per policy. Use the first key found.
@@ -1849,7 +1852,11 @@ fn create_cascade_policy(
         },
     };
 
-    Ok((policy, key_length_upgraded, extra_keys_ignored))
+    Ok((
+        VersionedSpec::V1(policy),
+        key_length_upgraded,
+        extra_keys_ignored,
+    ))
 }
 
 fn manual_or_automatic(manual_rollover: Option<()>) -> RolloverSpec {
