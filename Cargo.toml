@@ -19,9 +19,7 @@ file-owner        = "0.1.2"
 fs-err            = "3.2.2"
 indoc             = "2.0.7"
 cascade-hsm-bridge-cfg = { git = "https://github.com/NLnetLabs/cascade-hsm-bridge", tag = "v0.2.0-beta2", package = "cascade-hsm-bridge-cfg" }
-pretty_assertions = "1.4.1"
 quick-xml         = { version = "0.38.4", features = ["serialize"] }
-ron               = "0.12.0"
 sanitize-filename = "0.6.0"
 serde             = { version = "1.0.228", features = ["derive"] }
 sqlx              = { version = "0.8.6", features = ["runtime-tokio", "sqlite", "mysql"] }
@@ -29,6 +27,8 @@ tokio             = { version = "1.49.0", features = ["rt", "rt-multi-thread", "
 toml              = "0.9.11"
 
 [dev-dependencies]
+pretty_assertions = "1.4.1"
+ron               = "0.12.0"
 
 [package.metadata.deb]
 assets = [
