@@ -1,7 +1,6 @@
 version = "v1"
 
-[loader.review]
-mode = "off"
+[loader]
 
 [key-manager]
 ds-algorithm = "SHA-256"
@@ -71,3 +70,5 @@ mode = "off"
 [server.outbound]
 provide-xfr-to = []
 send-notify-to = []
+max-diffs = 5
+max-diffs-size = 20

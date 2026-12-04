@@ -25,6 +25,8 @@ Released yyyy-mm-dd.
 
 ### Bug fixes
 
+- "Error: missing field @length". ([#61] by @ximon18, reported in [#59] by
+  @bortzmeyer)
 - Fix broken MySQL connectivity. ([#49] by @ximon18)
 - "Error: missing field @length". ([#61] by @ximon18, reported in [#59] by
   @bortzmeyer)
