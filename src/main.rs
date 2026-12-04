@@ -1985,7 +1985,7 @@ fn alg_to_key_parameters(key: Key) -> cascade_policy::v1::KeyGenerationParameter
             algorithm.length.parse().unwrap(),
         ),
         "13" => cascade_policy::v1::KeyGenerationParametersSpec::EcdsaP256Sha256,
-        "14" => cascade_policy::v1::KeyGenerationParametersSpec::EcdsaP256Sha256,
+        "14" => cascade_policy::v1::KeyGenerationParametersSpec::EcdsaP384Sha384,
         "15" => cascade_policy::v1::KeyGenerationParametersSpec::Ed25519,
         "16" => cascade_policy::v1::KeyGenerationParametersSpec::Ed448,
         alg => panic!("Unsupported algorithm number {alg}"),
