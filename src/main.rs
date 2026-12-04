@@ -203,7 +203,7 @@ impl Migrator {
 
         println!("Loading {c_conf_toml_path}...");
         let toml = io.read_to_string(c_conf_toml_path)?;
-        let c_conf_spec: cascade_cfg::file::v1::Spec = toml::from_str(&toml)?;
+        let c_conf_spec: cascade_cfg::file::Spec = toml::from_str(&toml)?;
         let mut c_conf = cascade_cfg::Config::default();
         c_conf_spec.parse_into(&mut c_conf);
         let c_pol_dir = c_conf.policy_dir.clone();
