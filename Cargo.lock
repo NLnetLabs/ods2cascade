@@ -171,8 +171,8 @@ dependencies = [
 
 [[package]]
 name = "cascade-cfg"
-version = "0.1.0-beta6-dev"
-source = "git+https://github.com/NLnetLabs/cascade#3a755b195d2c25bfd481bd78dbc207721cbf38e3"
+version = "0.1.0-beta8"
+source = "git+https://github.com/NLnetLabs/cascade?tag=v0.1.0-beta8#92340329e00712b173b9a28c79985e978612a3d1"
 dependencies = [
  "camino",
  "clap",
@@ -183,8 +183,8 @@ dependencies = [
 
 [[package]]
 name = "cascade-hsm-bridge-cfg"
-version = "0.1.0-beta2-dev"
-source = "git+https://github.com/NLnetLabs/cascade-hsm-bridge#3960ba4e03276bcda3500a06d9cfb4110f9ac47b"
+version = "0.2.0-beta2"
+source = "git+https://github.com/NLnetLabs/cascade-hsm-bridge?tag=v0.2.0-beta2#a4b38fb4446578c505ec384d24b322820b056bdb"
 dependencies = [
  "clap",
  "daemonbase",
@@ -195,16 +195,14 @@ dependencies = [
 
 [[package]]
 name = "cascade-policy-file"
-version = "0.1.0-beta6-dev"
-source = "git+https://github.com/NLnetLabs/cascade#3a755b195d2c25bfd481bd78dbc207721cbf38e3"
+version = "0.1.0-beta8"
+source = "git+https://github.com/NLnetLabs/cascade?tag=v0.1.0-beta8#92340329e00712b173b9a28c79985e978612a3d1"
 dependencies = [
- "camino",
  "domain",
  "foldhash 0.2.0",
  "jiff",
  "serde",
  "serde_with",
- "toml 1.1.4+spec-1.1.0",
 ]
 
 [[package]]
@@ -507,8 +505,8 @@ dependencies = [
 
 [[package]]
 name = "domain"
-version = "0.12.2"
-source = "git+https://github.com/NLnetLabs/domain?branch=main#4738f6779b965ffb46e59b15c335b903d9e1d9c4"
+version = "0.12.3"
+source = "git+https://github.com/NLnetLabs/domain?rev=f4ca391#f4ca391238d5d80eeaafc140f38ecdf4488903e5"
 dependencies = [
  "bumpalo",
  "bytes",
@@ -525,8 +523,8 @@ dependencies = [
 
 [[package]]
 name = "domain-macros"
-version = "0.12.2"
-source = "git+https://github.com/NLnetLabs/domain?branch=main#4738f6779b965ffb46e59b15c335b903d9e1d9c4"
+version = "0.12.3"
+source = "git+https://github.com/NLnetLabs/domain?rev=f4ca391#f4ca391238d5d80eeaafc140f38ecdf4488903e5"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -640,9 +638,9 @@ dependencies = [
 
 [[package]]
 name = "fs-err"
-version = "3.3.1"
+version = "3.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b91aa448ca50d7e79433bdf3ee8d99215430d2ec02ade5aefab2a073a1822e8a"
+checksum = "b5c95b673b8f6f7235229ae11c5642d81b04c2e64c1e2fb417bc0cf73ca45f29"
 dependencies = [
  "autocfg",
 ]
@@ -1277,11 +1275,9 @@ dependencies = [
  "cascade-cfg",
  "cascade-hsm-bridge-cfg",
  "cascade-policy-file",
- "domain",
  "file-owner",
  "fs-err",
  "indoc",
- "pretty-hex",
  "pretty_assertions",
  "quick-xml",
  "ron",
@@ -1425,12 +1421,6 @@ checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
 dependencies = [
  "zerocopy",
 ]
-
-[[package]]
-name = "pretty-hex"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a65843dfefbafd3c879c683306959a6de478443ffe9c9adf02f5976432402d7"
 
 [[package]]
 name = "pretty_assertions"
@@ -1606,12 +1596,11 @@ dependencies = [
 
 [[package]]
 name = "ron"
-version = "0.12.2"
+version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81116b9531d61eabc41aeb228e4b6b2435bcca3233b98cf3b3077d4e6e9debb3"
+checksum = "97b3fe97c18ff24299ea56f802c5693eb34266fb0bc8317f4e101debc8a3ceaf"
 dependencies = [
  "bitflags 2.13.1",
- "once_cell",
  "serde",
  "serde_derive",
  "typeid",
