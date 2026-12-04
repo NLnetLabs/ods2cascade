@@ -13,13 +13,13 @@ rust-version = "1.88"
 [dependencies]
 anyhow            = "1.0.100"
 atoi              = "2.0.0"
-cascade-cfg       = { git = "https://github.com/NLnetLabs/cascade", package = "cascade-cfg" }
-cascade-policy    = { git = "https://github.com/NLnetLabs/cascade", package = "cascade-policy-file" }
+cascade-cfg       = { git = "https://github.com/NLnetLabs/cascade", tag = "v0.1.0-beta8", package = "cascade-cfg" }
+cascade-policy    = { git = "https://github.com/NLnetLabs/cascade", tag = "v0.1.0-beta8", package = "cascade-policy-file" }
 domain            = { git = "https://github.com/NLnetLabs/domain", branch = "main" } # Use the same domain as cascade
 file-owner        = "0.1.2"
 fs-err            = "3.2.2"
 indoc             = "2.0.7"
-cascade-hsm-bridge-cfg = { git = "https://github.com/NLnetLabs/cascade-hsm-bridge", version = "0.1.0-alpha" }
+cascade-hsm-bridge-cfg = { git = "https://github.com/NLnetLabs/cascade-hsm-bridge", tag = "v0.2.0-beta2", package = "cascade-hsm-bridge-cfg" }
 pretty_assertions = "1.4.1"
 quick-xml         = { version = "0.38.4", features = ["serialize"] }
 ron               = "0.12.0"
