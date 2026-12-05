@@ -1250,7 +1250,7 @@ impl Migrator {
                 {changes}");
         }
 
-        let mut p = MarkdownWriter::new("#");
+        let mut p = MarkdownWriter::new("###");
 
         let o_conf_xml_path = cfg.opendnssec.conf_xml_path;
         let c_conf_toml_path = cfg.cascade.conf_toml_path;
