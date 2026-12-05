@@ -648,6 +648,7 @@ impl Migrator {
         }
 
         io.create_dir(output_dir_path)?;
+        io.create_dir(format!("{output_dir_path}/policies"))?;
         io.create_dir(&dbg_dir)?;
         io.create_dir(&chb_dir)?;
 
