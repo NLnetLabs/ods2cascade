@@ -32,7 +32,7 @@ Note that there may still be tasks remaining after migration that are specific t
 > [!WARNING]
 > The commands shown below are examples only and require your review and may need adjusting for your setup.
 
-# 1. Configure Cascade to publish on a UDP+TCP interface.
+### 1. Configure Cascade to publish on a UDP+TCP interface.
 
 This is needed because unlike OpenDNSSEC, Cascade always makes signed zones available via XFR for secondary nameservers.
 
@@ -44,19 +44,19 @@ E.g.
 servers = ["0.0.0.0:53"]
 ```
 
-# 2. Deploy a secondary nameserver.
+### 2. Deploy a secondary nameserver.
 
 Or use some other tool to retrieve signed zones via XFR and write them to disk.
 This is needed because your OpenDNSSEC instance writes signed zones to disk which Cascade is not yet able to do.
 
-# 3. Validate your kmip2pkcs11 configuration file.
+### 3. Validate your kmip2pkcs11 configuration file.
 
 E.g.
 ```sh
 kmip2pkcs11 -c out/kmip2pkcs11/somehsm.toml --check-config
 ```
 
-# 4. Copy the kmip2pkcs11 configuration file to the proper location.
+### 4. Copy the kmip2pkcs11 configuration file to the proper location.
 
 > [!NOTE]
 > This should be a location that the kmip2pkcs11 instance will have read access to.
@@ -66,7 +66,7 @@ E.g.
 sudo cp out/kmip2pkcs11/*.toml /etc/kmip2pkcs11/
 ```
 
-# 5. Stop OpenDNSSEC.
+### 5. Stop OpenDNSSEC.
 
 > [!WARNING]
 > Executing this command will SHUTDOWN your OpenDNSSEC instance.
@@ -76,7 +76,7 @@ E.g.
 sudo ods-control stop
 ```
 
-# 6. Start kmip2pkcs11.
+### 6. Start kmip2pkcs11.
 
 If using systemd:
 E.g.
@@ -89,14 +89,14 @@ E.g.
 sudo kmip2pkcs11 -c /etc/kmip2pkcs11/somehsm.toml
 ```
 
-# 7. Validate your Cascade configuration.
+### 7. Validate your Cascade configuration.
 
 E.g.
 ```sh
 sudo cascaded -c conf.toml --check-config
 ```
 
-# 8. Start Cascade.
+### 8. Start Cascade.
 
 E.g.
 ```sh
@@ -108,14 +108,14 @@ E.g.
 sudo cascaded -c conf.toml
 ```
 
-# 9. Review the generated commands that will be used to configure Cascade.
+### 9. Review the generated commands that will be used to configure Cascade.
 
 E.g.
 ```sh
 less out/commands.sh
 ```
 
-# 10. Execute the generated commands to configure Cascade.
+### 10. Execute the generated commands to configure Cascade.
 
 > [!WARNING]
 > This step will cause zones to be added and signed. If you have a lot of zones or very large zones this could use a lot of CPU and/or memory. Please review the commands in `out/commands.sh` before executing the script.
