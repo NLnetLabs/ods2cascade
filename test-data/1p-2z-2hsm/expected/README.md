@@ -33,7 +33,7 @@ Note that there may still be tasks remaining after migration that are specific t
 > [!WARNING]
 > The commands shown below are examples only and require your review and may need adjusting for your setup.
 
-# 1. Configure Cascade to publish on a UDP+TCP interface.
+### 1. Configure Cascade to publish on a UDP+TCP interface.
 
 This is needed because unlike OpenDNSSEC, Cascade always makes signed zones available via XFR for secondary nameservers.
 
@@ -45,12 +45,12 @@ E.g.
 servers = ["0.0.0.0:53"]
 ```
 
-# 2. Deploy a secondary nameserver.
+### 2. Deploy a secondary nameserver.
 
 Or use some other tool to retrieve signed zones via XFR and write them to disk.
 This is needed because your OpenDNSSEC instance writes signed zones to disk which Cascade is not yet able to do.
 
-# 3. Validate your cascade-hsm-bridge configuration files.
+### 3. Validate your cascade-hsm-bridge configuration files.
 
 E.g.
 ```sh
@@ -58,7 +58,7 @@ cascade-hsm-bridge -c out/cascade-hsm-bridge/somehsm.toml --check-config
 cascade-hsm-bridge -c out/cascade-hsm-bridge/someotherhsm.toml --check-config
 ```
 
-# 4. Copy the cascade-hsm-bridge configuration files to the proper location.
+### 4. Copy the cascade-hsm-bridge configuration files to the proper location.
 
 > [!NOTE]
 > This should be a location that the cascade-hsm-bridge instances will have read access to.
@@ -68,7 +68,7 @@ E.g.
 sudo cp out/cascade-hsm-bridge/*.toml /etc/cascade-hsm-bridge/
 ```
 
-# 5. Create additional cascade-hsm-bridge systemd units.
+### 5. Create additional cascade-hsm-bridge systemd units.
 
 If using systemd to control cascade-hsm-bridge you will need to create separate cascade-hsm-bridge units for each of the following cascade-hsm-bridge configuration files.
 Each systemd cascade-hsm-bridge unit should invoke kmi2pkcs11 with `--config` specifying its own kmi2pkcs11 configuration file.
@@ -76,7 +76,7 @@ Each systemd cascade-hsm-bridge unit should invoke kmi2pkcs11 with `--config` sp
   - `/etc/cascade-hsm-bridge/somehsm.toml`
   - `/etc/cascade-hsm-bridge/someotherhsm.toml`
 
-# 6. Stop OpenDNSSEC.
+### 6. Stop OpenDNSSEC.
 
 > [!WARNING]
 > Executing this command will SHUTDOWN your OpenDNSSEC instance.
@@ -86,7 +86,7 @@ E.g.
 sudo ods-control stop
 ```
 
-# 7. Start cascade-hsm-bridge once for each HSM to be connected to.
+### 7. Start cascade-hsm-bridge once for each HSM to be connected to.
 
 If using systemd to control cascade-hsm-bridge, start each of the cascade-hsm-bridge units that you created above.
 Otherwise:
@@ -96,14 +96,14 @@ sudo cascade-hsm-bridge -c /etc/cascade-hsm-bridge/somehsm.toml
 sudo cascade-hsm-bridge -c /etc/cascade-hsm-bridge/someotherhsm.toml
 ```
 
-# 8. Validate your Cascade configuration.
+### 8. Validate your Cascade configuration.
 
 E.g.
 ```sh
 sudo cascaded -c conf.toml --check-config
 ```
 
-# 9. Start Cascade.
+### 9. Start Cascade.
 
 E.g.
 ```sh
@@ -115,14 +115,14 @@ E.g.
 sudo cascaded -c conf.toml
 ```
 
-# 10. Review the generated commands that will be used to configure Cascade.
+### 10. Review the generated commands that will be used to configure Cascade.
 
 E.g.
 ```sh
 less out/commands.sh
 ```
 
-# 11. Execute the generated commands to configure Cascade.
+### 11. Execute the generated commands to configure Cascade.
 
 > [!WARNING]
 > This step will cause zones to be added and signed. If you have a lot of zones or very large zones this could use a lot of CPU and/or memory. Please review the commands in `out/commands.sh` before executing the script.
