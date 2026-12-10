@@ -299,18 +299,8 @@ impl Migrator {
             if o_kasp.passthrough.is_some() {
                 errors.push(format!("<Passthrough/> in ODS KASP policy '{o_kasp_name}'"));
             }
-            if parse_ods_ts(&o_kasp.signatures.resign) > 0 {
-                errors.push(format!(
-                    "<Resign/> aka incremental signing in ODS KASP policy '{o_kasp_name}'"
-                ));
-            }
             if o_kasp.keys.share_keys.is_some() {
                 errors.push(format!("<ShareKeys/> in ODS KASP policy '{o_kasp_name}'"));
-            }
-            if matches!(&o_kasp.keys.purge, Some(d) if parse_ods_ts(d) > 0) {
-                errors.push(format!(
-                    "<Purge> duration larger than zero in ODS KASP policy '{o_kasp_name}'"
-                ));
             }
 
             let mut key_alg = None;
@@ -1773,6 +1763,11 @@ fn create_cascade_policy(
         signature_remain_time: TimeSpan::from_secs(parse_ods_ts(&kasp.signatures.refresh)),
     };
 
+    let signature_refresh_interval = match parse_ods_ts(&kasp.signatures.resign) {
+        0 => TimeSpan::from_secs(60 * 60 * 12), // Default based on Cascade docs.
+        n => TimeSpan::from_secs(n),
+    };
+
     let policy = cascade_policy::v1::Spec {
         loader: LoaderSpec {
             review: None, // ODS doesn't have this concept
@@ -1839,6 +1834,7 @@ fn create_cascade_policy(
             signature_lifetime: TimeSpan::from_secs(parse_ods_ts(
                 &kasp.signatures.validity.default,
             )),
+            signature_refresh_interval,
             signature_remain_time: TimeSpan::from_secs(parse_ods_ts(&kasp.signatures.refresh)),
             denial,
             ..Default::default() // ODS doesn't have the other concepts in this struct
